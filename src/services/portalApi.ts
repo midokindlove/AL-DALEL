@@ -14,7 +14,12 @@ import type {
   SubTypeId,
   TeamUser,
 } from '../types/portal';
-import { toRelativeAssetUrl } from '../config/worker';
+import {
+  normalizeWorkerServerStatus,
+  toRelativeAssetUrl,
+  USE_EXTERNAL_WORKER,
+  WORKER_SERVER_STATUS_URL,
+} from '../config/worker';
 import { orStatic, staticObjects, staticPortal } from './staticData';
 
 export type PortalSyncScope = 'all' | 'content' | 'auth' | 'settings';
@@ -226,10 +231,11 @@ export async function fetchAdminPortalData(): Promise<{
 }
 
 export async function fetchAdminServerStatus(forceRefresh = false): Promise<DiscordServerStatus> {
-  const url = forceRefresh
-    ? '/api/portal/admin/server-status?refresh=1'
-    : '/api/portal/admin/server-status';
-  return apiRequest<DiscordServerStatus>(url, { cache: 'no-store' });
+  const base = USE_EXTERNAL_WORKER ? WORKER_SERVER_STATUS_URL : '/api/portal/admin/server-status';
+  const raw = await apiRequest<DiscordServerStatus>(forceRefresh ? `${base}?refresh=1` : base, {
+    cache: 'no-store',
+  });
+  return USE_EXTERNAL_WORKER ? (normalizeWorkerServerStatus(raw) ?? raw) : raw;
 }
 
 export async function fetchAdminDiscordDiagnostics(): Promise<DiscordEnvDiagnostics> {
