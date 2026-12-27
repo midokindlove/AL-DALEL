@@ -32,6 +32,8 @@ jobs:
         run: bun run lint
       - name: Build static bundle
         run: bun run build
+        env:
+          VITE_WORKER_BASE_URL: https://raspy-band-1d39.midokindlove.workers.dev
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
