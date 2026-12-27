@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-asphalt: #0B0C0E;
+  --color-concrete: #141518;
+  --color-elevated: #1B1D21;
+  --color-hairline: #272930;
+  --color-bone: #F4F1EA;
+  --color-muted: #A19E95;
+  --color-sunset: #E89B2D;
+  --color-sunset-hover: #F2AE4B;
+  --color-grove: #3B8A57;
+  --color-crimson: #DC4C46;
+
+  --font-arabic: "Cairo", "DM Sans", sans-serif;
+  --font-display: "Barlow Condensed", "Cairo", sans-serif;
+  --font-sans: "DM Sans", "Cairo", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0B0C0E;
+    color: #F4F1EA;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  html[lang="ar"] {
+    font-family: var(--font-arabic);
+  }
+
+  html[lang="en"] {
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid #E89B2D;
+    outline-offset: 2px;
+  }
+}
+
+/* Prevent iOS Safari automatic zoom when focusing text inputs/selects on phones */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Safe-area inset helpers for iOS/Android notches and home indicators */
+.safe-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-pb-modal {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+.scroll-momentum {
+  -webkit-overflow-scrolling: touch;
+}
+
+.font-display-gta {
+  font-family: "Barlow Condensed", "Cairo", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+html[lang="ar"] .font-display-gta {
+  font-family: "Cairo", sans-serif;
+  letter-spacing: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-thin::-webkit-scrollbar-track {
+  background: #141518;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #32353E;
+  border-radius: 3px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Letter spacing breaks the joining of Arabic letters */
+html[lang="ar"] [class*="tracking-"] {
+  letter-spacing: normal;
+}

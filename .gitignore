@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+*.bak
+.env*
+!.env.example
+.aistudio/
+public/assets/aistudio/
+data/al-dalel-sessions.json
+data/*.tmp
+firebase-applet-config.json

@@ -1,0 +1,8 @@
+{
+  "name": "Remix AL DALEL - الدليل",
+  "description": "الموقع المرجعي الشامل للعبة GTA San Andreas - MTA: الأوامر، المودات، الأبجكتات، الصور، الاسكنات، المابات، البحث الذكي، لوحة التحكم والربط مع Discord.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
